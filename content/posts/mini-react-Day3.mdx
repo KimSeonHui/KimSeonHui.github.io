@@ -22,8 +22,11 @@ description: "JSX 트랜스파일링 구현"
 
 이전에 적었던 블로그들을 보며 다시 기억을 떠올렸다.  
 jsx란 무엇이며, 리액트가 jsx를 어떻게 html로 바꾸는지에 대해 알아봤다. jsx는 JavaScript + HTML 로 자바스크립트로 html과 비슷하게 마크업을 작성할 수 있게 해준다.
-jsx를 브라우저가 이해할 수 있도록 리액트는 트랜스파일링이라는 단계를 거쳐 일반 javascript 객체로 변환시킨다.
-이때, 리액트 17부터는 트랜스파일링을 담당하는 함수가 `React.createElement`에서 `jsx` 라는 함수로 바뀌었다.
+jsx를 브라우저가 이해할 수 있도록 리액트는 바벨을 사용해 트랜스파일링을 하여 일반 javascript 객체로 변환시킨다.
+이때, 리액트 17부터는 javascript 객체를 리턴 함수가 `React.createElement`에서 `jsx` 라는 함수로 바뀌었다.
+
+> 이전에 정리한 JSX에 대해 자세히 알고 싶다면?  
+> 👉 [미니 React 개발 Day2. JSX](https://kimseonhui.github.io/posts/mini-react-Day2)
 
 <br />
 
@@ -37,35 +40,109 @@ javascript로 처음에 구현 후 다시 타입스크립트로 변환하는 과
 
 vite 문서에서 소개하는 방법처럼 바로 원하는 템플릿으로 설치할 수 있다.
 
-```
+```bash
 # npm v7 이상에서는 `--` 를 반드시 붙여주세요:
 npm create vite@latest mini-react -- --template vanilla
 ```
 
-미니 리액트에서 커스텀 트랜스파일링 함수를 정의할 것이기 때문에 이를 허용해주도록 vite 설정을 수정해야한다
-vite는 esBuild를 활용해 `ts`, `tsx`, `jsx` 파일들을 변환시킨다.
+jsx를 다룰거기 때문에 `main.js`를 `main.jsx`로 바꿔주고 console에 jsx를 입력해보자  
+지금 당장은 에러가 발생하지만 지금부터 설정을 통해 jsx를 자바스크립트 객체로 표현되도록 할 것이다
 
-https://ko.vite.dev/config/shared-options.html#esbuild
-https://esbuild.github.io/content-types/#using-jsx-without-react
+```js
+//AS-IS
+const MyName = () => {
+  return <span>I'm sunny</span>;
+};
 
-react 17을 기준으로 jsx 트랜스파일링에 사용되는 함수가 달라진다.  
+console.log(
+  <div>
+    1<h1>hello</h1>
+    <p>
+      paragrahp<span>span tag</span>
+      <MyName />
+    </p>
+  </div>
+);
+```
+
+```json
+// TO-BE
+{
+  "type": "div",
+  "key": null,
+  "ref": null,
+  "props": {
+    "children": [
+      "1",
+      {
+        "type": "h1",
+        "key": null,
+        "ref": null,
+        "props": { "children": "hello" }
+      },
+      {
+        "type": "p",
+        "key": null,
+        "ref": null,
+        "props": {
+          "children": [
+            "paragrahp",
+            {
+              "type": "span",
+              "key": null,
+              "ref": null,
+              "props": { "children": "span tag" }
+            },
+            {
+              "type": "span",
+              "key": null,
+              "ref": null,
+              "props": { "children": "I'm sunny" }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
+```
+
+미니 리액트에서 커스텀 자바스크립트 객체 변환 함수를 정의할 것이기 때문에 이를 허용해주도록 vite 설정을 수정해야한다
+[vite는 esBuild를 활용해 `ts`, `tsx`, `jsx` 파일들을 변환](https://ko.vite.dev/config/shared-options.html#esbuild)시킨다.
+
+react 17을 기준으로 jsx -> 자바스크립트 객체 변환에 사용되는 함수가 달라진다.  
 회사에서 18을 사용하고 있어서 미니 리액트도 18버전에서 사용되는 트랜스파일링으로 설정해보도록 하겠다.
 
-### 17이상 버전
+### 1️⃣ esbuild 옵션 설정
 
-```
+```js
 // vite.config.js
-import { defineConfig } from 'vite';
+import { defineConfig } from "vite";
 
 export default defineConfig({
   esbuild: {
-    jsx: 'automatic', // 리액트 17부터 jsx 작업시 esbuild가 automatic으로 설정됨
-    jsxImportSource: 'react' // jsx 트랜스파일 패키지 import 문이 자동으로 추가됨
-  }
+    jsx: "automatic", // 리액트 17부터 jsx 작업시 esbuild가 automatic으로 설정됨
+    jsxImportSource: "react", // jsx  패키지 import 문이 자동으로 추가됨
+  },
 });
 ```
 
-- `automatic`
+이렇게 설정을 마치고 다시 코드를 실행해보자
+아래와 같은 에러가 발생했다면 `automatic`으로 설정이 바뀐 것이다!!
+
+```js
+Failed to resolve import "react/jsx-dev-runtime" from "src/main.jsx".
+Does the file exist?
+
+/Users/fingerverse/Desktop/projects/mini-react/src/main.jsx:6:4
+1  |  import { jsxDEV } from "react/jsx-dev-runtime";
+   |                          ^
+```
+
+이 에러는 jsxDEV 함수가 있는 `"react/jsx-dev-runtime"`를 찾지 못해서 발생한다.  
+에러를 해결하는 방법에 대해서는 조금 있다 살펴보고, 먼저 esbuild에 설정한 옵션들에 대해 알아보자
+
+- `jsx : automatic`
 
   - 리액트 17부터 적용되는 값으로, esbuild에게 jsx를 `automatic` 방법으로 작업하라고 알려주는 역할
   - `jsxImportSource`에 명시한 패키지를 기준으로 자동으로 아래 import문 생성
@@ -75,31 +152,111 @@ export default defineConfig({
   <br />
 
 - `jsxImportSource`
+
   - jsx 옵션이 `automatic`으로 설정되어 있을 때 적용
   - esbuild가 jsx 트랜스파일링에 사용하는 헬퍼 함수들을 가져올 라이브러리를 변경할 수 있음
   - `import { jsxDEV } from "${jsxImportsource에 입력한 값}/jsx-dev-runtime";`
+  - https://esbuild.github.io/api/#jsx-import-source
 
-> 👉🏻 리액트 17미만 버전은 여기에!
+  <br />
 
-### 17미만 버전
+다시 에러로 돌아가보자  
+우리 프로젝트에는 react가 없으니까 어쩌면 에러가 발생하는 건 너무 당연하다. 하지만 리액트를 설치하지 않고, 직접 jsxDEV 함수를 구현할 거기 때문에  
+함수가 정의되어 있는 패키지 위치를 직접 설정하는 방식으로 해결할 것이다
 
-https://ko.vite.dev/config/shared-options.html#esbuild  
-https://esbuild.github.io/content-types/#using-jsx-without-react
+```js
+import { defineConfig } from "vite";
+import path from "path";
 
-esbuild에서 jsxFactory 값은 기본적으로 `React.createElement`로 설정이 되어 있기 때문에
-jsxFactory 옵션을 미니 리액트에서 트랜스파일링에 사용할 함수 이름으로 바꿔줘야한다
-
-```
-vite.config.js
 export default defineConfig({
+  resolve: {
+    alias: {
+      react: path.resolve(__dirname, "src/lib/react"), // 절대 경로 사용
+    },
+  },
   esbuild: {
-    jsxFactory: 'createElement', // 근데 왜 계속 React에서 찾지??
-  }
-})
+    jsx: "automatic",
+    jsxImportSource: "react",
+  },
+});
+```
+
+[`resolve.alias` 옵션](https://ko.vite.dev/config/shared-options.html#resolve-alias)을 사용해 가져올 패키지의 위치를 로컬로 설정해줬다.
+
+<br />
+<br />
+
+### 2️⃣ jsx -> 자바스크립트 객체 변환 함수 구현
+
+esbuild 문서에 보면 `jsxImportSource` 옵션을 설정하면 아래 패키지들을 export 해야한다고 되어있다
 
 ```
+import { createElement } from "your-pkg"
+import { Fragment, jsx, jsxs } from "your-pkg/jsx-runtime"
+import { Fragment, jsxDEV } from "your-pkg/jsx-dev-runtime"
+```
+
+- `jsxImportSource`에 설정한 값이 `your-pkg`에 들어가게 된다.
+- `jsxDEV`는 jsx DEV 모드일 때 사용되고 그 외 환경에서는 `jsx`와 `jsxs`가 트랜스파일링에 사용된다
+- `createElement`는 jsx에 전개 연산자로 사용하는 props와 key 가 함께 있는 경우에 개발 모드와 관계없이 사용됨
+  `return <div {...props} key={key} />`
+
+<br />
+
+위에 명시된 패키지 중에 트랜스파일링에 사용되는 `createElement`, `jsx` , `jsxs`만 다루고자 한다.  
+이 함수들은 기본적으로 로직이 비슷하기 때문에 동일한 구현 로직을 바탕으로 작성했다
+
+```js
+export const jsxDEV = (type, props, key) => {
+  return {
+    type,
+    key: key ?? props?.key ?? null,
+    ref: props?.ref ?? null,
+    props: {
+      ...props,
+      children: props.children,
+    },
+  };
+};
+```
+
+이전 포스팅에서 작성한대로 jsx를 트랜스파일링 했을 때 만들어지는 것은 자바스크립트 객체이기 때문에,
+자바스크립트 객체를 리턴하도록 하는 함수를 작성했다.
+
+```js
+const MyName = () => {
+  return <span>I'm sunny</span>;
+};
+
+console.log(<MyName />);
+```
+
+평소에 리액트를 사용할 때 이렇게 함수 컴포넌트를 만들어서 작성하는 경우도 많다.  
+현재 jsxDEV는 이 케이스는 처리하지 못하기 때문에 함수 컴포넌트일 경우 처리 로직을 추가한다
+
+```js
+export const jsxDEV = (type, props, key) => {
+  if (typeof type === "function") {
+    return type(props);
+  }
+
+  return {
+    type,
+    key: key ?? props?.key ?? null,
+    ref: props?.ref ?? null,
+    props: {
+      ...props,
+      children: props.children,
+    },
+  };
+};
+```
+
+[`createElement`](코드레포 링크)도 동일한 로직으로 함수 시그니처에 맞게 jsxDEV를 수정해 작성했다
 
 # 참고
+
+- [리액트 17미만 참고](https://esbuild.github.io/content-types/#using-jsx-without-react)
 
 - [React github_jsxProd](https://github.com/facebook/react/blob/main/packages/react/src/jsx/ReactJSXElement.js#L306)
 - [JSX로 마크업 작성하기](https://ko.react.dev/learn/writing-markup-with-jsx)
