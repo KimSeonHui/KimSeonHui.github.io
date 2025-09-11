@@ -1,0 +1,275 @@
+1:"$Sreact.fragment"
+2:I[7555,[],""]
+3:I[1295,[],""]
+5:I[9665,[],"MetadataBoundary"]
+7:I[9665,[],"OutletBoundary"]
+a:I[4911,[],"AsyncMetadataOutlet"]
+c:I[9665,[],"ViewportBoundary"]
+e:I[6614,[],""]
+:HL["/_next/static/media/569ce4b8f30dc480-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/93f479601ee12b01-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/css/612878163ecc33de.css","style"]
+0:{"P":null,"b":"4J7nWKCAC12blYM3Dfz-A","p":"","c":["","posts","mini-react-Day3"],"i":false,"f":[[["",{"children":["posts",{"children":[["id","mini-react-Day3","d"],{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/612878163ecc33de.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"className":"__variable_5cfdac __variable_9a8899 antialiased","children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],{"children":["posts",["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["id","mini-react-Day3","d"],["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":["__PAGE__",["$","$1","c",{"children":["$L4",["$","$L5",null,{"children":"$L6"}],null,["$","$L7",null,{"children":["$L8","$L9",["$","$La",null,{"promise":"$@b"}]]}]]}],{},null,false]},null,false]},null,false]},null,false],["$","$1","h",{"children":[null,["$","$1","IwvkyvHmpI0B2-c33fULx",{"children":[["$","$Lc",null,{"children":"$Ld"}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],null]}],false]],"m":"$undefined","G":["$e","$undefined"],"s":false,"S":true}
+f:"$Sreact.suspense"
+10:I[4911,[],"AsyncMetadata"]
+6:["$","$f",null,{"fallback":null,"children":["$","$L10",null,{"promise":"$@11"}]}]
+9:null
+12:I[6874,["874","static/chunks/874-992333f59fd2c78c.js","880","static/chunks/app/posts/%5Bid%5D/page-91541c73ccc85f6d.js"],""]
+13:T5a68,<h1>시작하기에 앞서</h1>
+<h2>동기부여를 하고 왔습니다</h2>
+<p>미니 리액트 구현을 떠났다가 오랜만에 다시 돌아오니 이전에 정리했던 내용이 흐릿해졌다.
+핑계라면 핑계겠지만 회사 일도 있었고, 회사 다니다보니 저녁에는 쉬고 싶기도 했고, 무엇보다 공부가 그렇게 재밌지 않았다.</p>
+<p>왜 재미 없을까? 했을 때, 내가 잘 몰라서 라는 결론을 내렸다. 내가 잘 알고, 내가 잘하면 재밌을텐데, 그 정도 수준이 아니기 때문에 공부하고
+또 공부한 내용을 블로그에 정리하려면 꽤 많은 시간이 소요된다. 그래서 계속 미루고 싶었다.</p>
+<p>최근 방향성을 고민하게 되어 만다라트를 그려봤다. 직업, 가정, 취미, 멘탈, 바라는 미래 모습 등등 여러 칸들 중 제일 먼저 채운 빈 칸은 직업 칸에 '일이 재밌을때까지 잘해보기'였다.
+그러려면 공부해야지! 이번에는 끝가지 가보자!</p>
+<h2>이전에 공부한 내용 복습하기</h2>
+<p>이전에 적었던 블로그들을 보며 다시 기억을 떠올렸다. 다음 단계를 진행하면서 이전에 남겨놨던 기록이 많이 도움이 되었다.</p>
+<blockquote>
+<ul>
+<li>jsx = JavaScript + HTML,</li>
+<li>Babel : 브라우저가 이해하지 못하는 jsx를 자바스크립트로 트랜스파일링해주는 도구</li>
+<li>react 17부터는 javascript 객체를 리턴하는 함수가 <code>React.createElement</code> -> <code>jsx</code> 로 바뀜</li>
+</ul>
+<p>이전에 정리한 JSX에 대해 자세히 알고 싶다면? 👉 <a href="https://kimseonhui.github.io/posts/mini-react-Day2">미니 React 개발 Day2. JSX</a></p>
+</blockquote>
+<p>프로젝트 전체 코드는 포스팅 아래에 있습니다!<br>
+아래쪽의 전체 코드 <code>mini-react</code> 레포를 참고해주세요!</p>
+<br />
+<h1>개발환경 설정</h1>
+<p>리액트 프로젝트를 셋팅할 때, 필요한 단계들이 있는 것처럼 mini-react가 실행될 개발 환경을 먼저 구축해보자<br>
+vite + javascript로 구현하기로 선택했다. 여러 빌드 툴이 있지만, 회사에서 vite를 쓰고 있어서 이 기회에 vite에 대해 더 공부해보고 싶어서 선택했고
+javascript로 처음에 구현 후 다시 타입스크립트로 변환하는 과정을 거치면서 타입스크립트에 대해서도 더 알아보려고 한다.</p>
+<h2>vite로 프로젝트 설정하기</h2>
+<p>vite 문서에서 소개하는 방법처럼 바로 원하는 템플릿으로 설치할 수 있다.</p>
+<pre><code class="language-bash hljs"><span class="hljs-comment"># npm v7 이상에서는 `--` 를 반드시 붙여주세요:</span>
+npm create vite@latest mini-react -- --template vanilla
+</code></pre>
+<p>jsx를 다룰거기 때문에 <code>main.js</code>를 <code>main.jsx</code>로 바꿔주고 console에 jsx를 입력해보자<br>
+지금 당장은 에러가 발생하지만 지금부터 설정을 통해 jsx를 자바스크립트 객체로 표현되도록 할 것이다</p>
+<pre><code class="language-js hljs"><span class="hljs-comment">//AS-IS</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">MyName</span> = (<span class="hljs-params"></span>) =&gt; {
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>I&#x27;m sunny<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span></span>;
+};
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>
+    1<span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>hello<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
+      paragrahp<span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>span tag<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">MyName</span> /&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span>
+);
+</code></pre>
+<pre><code class="language-json hljs"><span class="hljs-comment">// TO-BE</span>
+<span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;div&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;ref&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;props&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;children&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;h1&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;ref&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;props&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;children&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;hello&quot;</span> <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;p&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;ref&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;props&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;children&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+            <span class="hljs-string">&quot;paragrahp&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;span&quot;</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;ref&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;props&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;children&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;span tag&quot;</span> <span class="hljs-punctuation">}</span>
+            <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-punctuation">{</span>
+              <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;span&quot;</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;ref&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;props&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;children&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;I&#x27;m sunny&quot;</span> <span class="hljs-punctuation">}</span>
+            <span class="hljs-punctuation">}</span>
+          <span class="hljs-punctuation">]</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<p>미니 리액트에서 커스텀 자바스크립트 객체 변환 함수를 정의할 것이기 때문에 이를 허용해주도록 vite 설정을 수정해야한다
+<a href="https://ko.vite.dev/config/shared-options.html#esbuild">vite는 esBuild를 활용해 <code>ts</code>, <code>tsx</code>, <code>jsx</code> 파일들을 변환</a>시킨다.</p>
+<p>react 17을 기준으로 jsx -> 자바스크립트 객체 변환에 사용되는 함수가 달라진다.<br>
+회사에서 18을 사용하고 있어서 미니 리액트도 18버전에서 사용되는 트랜스파일링으로 설정해보도록 하겠다.</p>
+<h3>1️⃣ esbuild 옵션 설정</h3>
+<pre><code class="language-js hljs"><span class="hljs-comment">// vite.config.js</span>
+<span class="hljs-keyword">import</span> { defineConfig } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;vite&quot;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-title function_">defineConfig</span>({
+  <span class="hljs-attr">esbuild</span>: {
+    <span class="hljs-attr">jsx</span>: <span class="hljs-string">&quot;automatic&quot;</span>, <span class="hljs-comment">// 리액트 17부터 jsx 작업시 esbuild가 automatic으로 설정됨</span>
+    <span class="hljs-attr">jsxImportSource</span>: <span class="hljs-string">&quot;react&quot;</span>, <span class="hljs-comment">// jsx  패키지 import 문이 자동으로 추가됨</span>
+  },
+});
+</code></pre>
+<p>이렇게 설정을 마치고 다시 코드를 실행해보자
+아래와 같은 에러가 발생했다면 <code>automatic</code>으로 설정이 바뀐 것이다!!</p>
+<pre><code class="language-js hljs"><span class="hljs-title class_">Failed</span> to resolve <span class="hljs-keyword">import</span> <span class="hljs-string">&quot;react/jsx-dev-runtime&quot;</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;src/main.jsx&quot;</span>.
+<span class="hljs-title class_">Does</span> the file exist?
+
+<span class="hljs-regexp">/Users/</span>fingerverse/<span class="hljs-title class_">Desktop</span>/projects/mini-react/src/main.<span class="hljs-property">jsx</span>:<span class="hljs-number">6</span>:<span class="hljs-number">4</span>
+<span class="hljs-number">1</span>  |  <span class="hljs-keyword">import</span> { jsxDEV } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;react/jsx-dev-runtime&quot;</span>;
+   |                          ^
+</code></pre>
+<p>이 에러는 jsxDEV 함수가 있는 <code>"react/jsx-dev-runtime"</code>를 찾지 못해서 발생한다.
+에러를 해결하는 방법에 대해서는 조금 있다 살펴보고, 먼저 esbuild에 설정한 옵션들에 대해 알아보자</p>
+<ul>
+<li>
+<p><code>jsx : automatic</code></p>
+<ul>
+<li>리액트 17부터 적용되는 값으로, esbuild에게 jsx를 <code>automatic</code> 방법으로 작업하라고 알려주는 역할</li>
+<li><code>jsxImportSource</code>에 명시한 패키지를 기준으로 자동으로 아래 import문 생성</li>
+<li><code>import { jsxDEV } from "react/jsx-dev-runtime";</code></li>
+<li><a href="https://esbuild.github.io/api/#jsx">esbuild > jsx</a></li>
+</ul>
+<br />
+</li>
+<li>
+<p><code>jsxImportSource: "react"</code></p>
+<ul>
+<li>jsx 옵션이 <code>automatic</code>으로 설정되어 있을 때 적용</li>
+<li>esbuild가 jsx 헬퍼 함수들을 가져올 라이브러리를 변경할 수 있음</li>
+<li><code>import { jsxDEV } from "${jsxImportsource 설정 값}/jsx-dev-runtime";</code></li>
+<li><a href="https://esbuild.github.io/api/#jsx-import-source">esbuild >jsx import source</a></li>
+</ul>
+<br />
+</li>
+</ul>
+<p>다시 잠시 넘겨놨던 에러로 돌아가보자.<br>
+우리 프로젝트에는 react가 없으니까 어쩌면 에러가 발생하는 건 너무 당연하다. 하지만 리액트를 설치하지 않고,<br>
+직접 jsxDEV 함수를 구현할 거기 때문에 함수가 정의되어 있는 패키지 위치를 직접 설정하는 방식으로 해결할 것이다</p>
+<pre><code class="language-js hljs"><span class="hljs-keyword">import</span> { defineConfig } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;vite&quot;</span>;
+<span class="hljs-keyword">import</span> path <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;path&quot;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-title function_">defineConfig</span>({
+  <span class="hljs-attr">resolve</span>: {
+    <span class="hljs-attr">alias</span>: {
+      <span class="hljs-attr">react</span>: path.<span class="hljs-title function_">resolve</span>(__dirname, <span class="hljs-string">&quot;src/lib/react&quot;</span>), <span class="hljs-comment">// 절대 경로 사용</span>
+    },
+  },
+  <span class="hljs-attr">esbuild</span>: {
+    <span class="hljs-attr">jsx</span>: <span class="hljs-string">&quot;automatic&quot;</span>,
+    <span class="hljs-attr">jsxImportSource</span>: <span class="hljs-string">&quot;react&quot;</span>,
+  },
+});
+</code></pre>
+<p><a href="https://ko.vite.dev/config/shared-options.html#resolve-alias"><code>resolve.alias</code> 옵션</a>을 사용해 가져올 패키지의 위치를 로컬로 설정해줬다.</p>
+<br />
+<br />
+<h3>2️⃣ jsx -> 자바스크립트 객체 변환 함수 구현</h3>
+<p>esbuild 문서에 보면 <code>jsxImportSource</code> 옵션을 설정하면 아래 패키지들을 export 해야한다고 되어있다</p>
+<pre><code>import { createElement } from "your-pkg"
+import { Fragment, jsx, jsxs } from "your-pkg/jsx-runtime"
+import { Fragment, jsxDEV } from "your-pkg/jsx-dev-runtime"
+</code></pre>
+<ul>
+<li><code>jsxDEV</code>는 jsx DEV 모드일 때 사용되고 그 외 환경에서는 <code>jsx</code>와 <code>jsxs</code>가 트랜스파일링에 사용된다</li>
+<li><code>createElement</code>는 jsx에 전개 연산자로 사용하는 props와 key 가 함께 있는 경우에 개발 모드와 관계없이 사용됨<br>
+<code>return &#x3C;div {...props} key={key} /></code></li>
+</ul>
+<br />
+<p>위에 명시된 패키지 중에 자바스크립트 객체 변환에 사용되는 <code>createElement</code>, <code>jsx</code> , <code>jsxs</code>만 다루고자 한다.<br>
+이 함수들은 기본적으로 로직이 비슷하기 때문에 동일한 구현 로직을 바탕으로 작성했다</p>
+<pre><code class="language-js hljs"><span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title function_">jsxDEV</span> = (<span class="hljs-params">type, props, key</span>) =&gt; {
+  <span class="hljs-keyword">return</span> {
+    type,
+    <span class="hljs-attr">key</span>: key ?? props?.<span class="hljs-property">key</span> ?? <span class="hljs-literal">null</span>,
+    <span class="hljs-attr">ref</span>: props?.<span class="hljs-property">ref</span> ?? <span class="hljs-literal">null</span>,
+    <span class="hljs-attr">props</span>: {
+      ...props,
+      <span class="hljs-attr">children</span>: props.<span class="hljs-property">children</span>,
+    },
+  };
+};
+</code></pre>
+<p>이전 포스팅에서 작성한대로 jsx를 트랜스파일링 했을 때 만들어지는 것은 자바스크립트 객체이기 때문에,<br>
+자바스크립트 객체를 리턴하도록 하는 함수를 작성했다.</p>
+<pre><code class="language-js hljs"><span class="hljs-keyword">const</span> <span class="hljs-title function_">MyName</span> = (<span class="hljs-params"></span>) =&gt; {
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>I&#x27;m sunny<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span></span>;
+};
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">MyName</span> /&gt;</span></span>);
+</code></pre>
+<p>평소에 리액트를 사용할 때 이렇게 함수 컴포넌트를 만들어서 작성하는 경우도 많다.<br>
+현재 jsxDEV는 이 케이스는 처리하지 못하기 때문에 함수 컴포넌트일 경우 처리 로직을 추가한다</p>
+<pre><code class="language-js hljs"><span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-title function_">jsxDEV</span> = (<span class="hljs-params">type, props, key</span>) =&gt; {
+  <span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> type === <span class="hljs-string">&quot;function&quot;</span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-title function_">type</span>(props);
+  }
+
+  <span class="hljs-keyword">return</span> {
+    type,
+    <span class="hljs-attr">key</span>: key ?? props?.<span class="hljs-property">key</span> ?? <span class="hljs-literal">null</span>,
+    <span class="hljs-attr">ref</span>: props?.<span class="hljs-property">ref</span> ?? <span class="hljs-literal">null</span>,
+    <span class="hljs-attr">props</span>: {
+      ...props,
+      <span class="hljs-attr">children</span>: props.<span class="hljs-property">children</span>,
+    },
+  };
+};
+</code></pre>
+<p><a href="https://github.com/KimSeonHui/mini-react/blob/develop/src/lib/react/index.js"><code>createElement</code></a>도 동일한 로직으로 함수 시그니처에 맞게 jsxDEV를 수정해 작성했다.</p>
+<br />
+<h1>결과 확인</h1>
+<p>제일 처음 jsx를 실행했던 예제로 돌아가보자.</p>
+<pre><code class="language-js hljs"><span class="hljs-keyword">const</span> <span class="hljs-title function_">MyName</span> = (<span class="hljs-params"></span>) =&gt; {
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>I&#x27;m sunny<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span></span>;
+};
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>
+    1<span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>hello<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
+      paragrahp<span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>span tag<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">MyName</span> /&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></span>
+);
+</code></pre>
+<p>두둥! 이제 코드를 실행해보면 자바스크립트 객체를 얻을 수 있다!</p>
+<blockquote>
+<p>전체 코드는 여기에!<br>
+👉 <a href="https://github.com/KimSeonHui/mini-react/tree/develop">mini-react</a></p>
+</blockquote>
+<br />
+<h1>🍕 회고</h1>
+<p>다시 돌아와 공부를 하고 글을 정리하는 과정에서 꾸준함에 대해서 생각을 해보게 되었다.
+포스팅의 시작 부분 '동기부여하고 왔습니다'에서 나눴던 것처럼 공부와 포스팅을 어렵게 했던 나의 핑계들은 여전히 그대로다. 나의 상황은 변하지 않았다.
+하지만, 막상 다시 시작해보니 내가 바라는 속도와 기준만큼 공부하고 포스팅을 하지는 못했지만, 꾸준히 3-4일 하니 하나의 포스팅을 완성할 수 있었다.</p>
+<img src="/content/post/mini-react-day3-1.jpeg" alt="Image" />
+<p>이 이미지처럼 내가 생각했던 꾸준함은 물잔에 가득(내가 생각한 기준에 도달), 매일 채우는 게 꾸준함이라고 생각했다. 그러다보니, 할 수 있는 날 &#x3C; 할 수 없는 날이 되면서
+점점 도달하지 못할 곳을 보지 않게 되었던 것 같다.
+때로는 조금 적게 물을 따르더라도 매일 따를 수 있는 앞으로가 되었으면 좋겠다!</p>
+<p>이번 챕터를 학습하면서 빌드도구에 대해 관심을 가지게 되었다. 사실, vite를 사용하면서도 vite가 어떻게 동작하는지에 대해서는
+깊게 고민하거나 생각해보지 않았다. 이번 학습을 통해서 시야가 확장 된 것 같아서 좋았고, 아직은 어렵고 생소한 것이 더 많지만 하나씩 더 빌드도구에 대해 더 알아가보고
+싶다는 생각이 든다!</p>
+<br />
+<h1>참고</h1>
+<ul>
+<li><a href="https://esbuild.github.io/content-types/#using-jsx-without-react">리액트 17미만 참고</a></li>
+<li><a href="https://ko.vite.dev/config/shared-options.html#esbuild">Vite > esbuild</a></li>
+<li><a href="https://ko.vite.dev/config/shared-options.html#resolve-alias">Vite > resolve.alias</a></li>
+<li><a href="https://esbuild.github.io/api/#jsx">esbuild > jsx</a></li>
+<li><a href="https://esbuild.github.io/api/#jsx-import-source">esbuild >jsx import source</a></li>
+<li><a href="https://github.com/KimSeonHui/mini-react/tree/develop">프로젝트 전체 코드 > mini-react</a></li>
+</ul>
+4:["$","main",null,{"className":"ios-memo-container","children":["$","div",null,{"className":"post-container","children":[["$","div",null,{"className":"post-header","children":[["$","$L12",null,{"href":"/","children":["$","svg",null,{"xmlns":"http://www.w3.org/2000/svg","viewBox":"0 0 256 512","className":"back-to-posts","children":["$","path",null,{"d":"M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"}]}]}],["$","h1",null,{"className":"post-title","children":"미니 React 개발 Day3. JSX ➡️ Js 변환 함수 구현하기"}],["$","div",null,{"className":"post-info flex flex-row gap-[12px]","children":[["$","div",null,{"className":"post-author","children":"@sunny"}],["$","div",null,{"className":"post-date","children":"2025. 9. 11."}]]}],false]}],["$","div",null,{"className":"post-content","dangerouslySetInnerHTML":{"__html":"$13"}}]]}]}]
+d:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+8:null
+11:{"metadata":[["$","title","0",{"children":"Sunny Archive"}],["$","meta","1",{"name":"description","content":"익숙함을 향해 걸어가는 중"}],["$","link","2",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon","sizes":"16x16"}]],"error":null,"digest":"$undefined"}
+b:{"metadata":"$11:metadata","error":null,"digest":"$undefined"}
