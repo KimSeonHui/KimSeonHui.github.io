@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getAllPostIds, getPostById } from "../../../lib/markdown";
 import markdownToHtml from "../../../lib/markdownToHtml";
 
@@ -24,6 +25,15 @@ export default async function Post({
     <main className="ios-memo-container">
       <div className="post-container">
         <div className="post-header">
+          <Link href="/">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 256 512"
+              className="back-to-posts"
+            >
+              <path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z" />
+            </svg>
+          </Link>
           <h1 className="post-title">{post.title}</h1>
           <div className="post-info flex flex-row gap-[12px]">
             <div className="post-author">{`@${post.author}`}</div>
