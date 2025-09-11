@@ -1,8 +1,8 @@
 ---
-title: "미니 React 개발 Day3. JSX 트랜스파일링"
-date: "2025-09-09"
+title: "미니 React 개발 Day3. JSX ➡️ Js 변환 함수 구현하기"
+date: "2025-09-11"
 author: "sunny"
-description: "JSX 트랜스파일링 구현"
+description: "JSX ➡️ Js 변환 함수 구현하기"
 ---
 
 # 시작하기에 앞서
@@ -20,19 +20,22 @@ description: "JSX 트랜스파일링 구현"
 
 ## 이전에 공부한 내용 복습하기
 
-이전에 적었던 블로그들을 보며 다시 기억을 떠올렸다.  
-jsx란 무엇이며, 리액트가 jsx를 어떻게 html로 바꾸는지에 대해 알아봤다. jsx는 JavaScript + HTML 로 자바스크립트로 html과 비슷하게 마크업을 작성할 수 있게 해준다.
-jsx를 브라우저가 이해할 수 있도록 리액트는 바벨을 사용해 트랜스파일링을 하여 일반 javascript 객체로 변환시킨다.
-이때, 리액트 17부터는 javascript 객체를 리턴 함수가 `React.createElement`에서 `jsx` 라는 함수로 바뀌었다.
+이전에 적었던 블로그들을 보며 다시 기억을 떠올렸다. 다음 단계를 진행하면서 이전에 남겨놨던 기록이 많이 도움이 되었다.
 
-> 이전에 정리한 JSX에 대해 자세히 알고 싶다면?  
-> 👉 [미니 React 개발 Day2. JSX](https://kimseonhui.github.io/posts/mini-react-Day2)
+> - jsx = JavaScript + HTML,
+> - Babel : 브라우저가 이해하지 못하는 jsx를 자바스크립트로 트랜스파일링해주는 도구
+> - react 17부터는 javascript 객체를 리턴하는 함수가 `React.createElement` -> `jsx` 로 바뀜
+>
+> 이전에 정리한 JSX에 대해 자세히 알고 싶다면? 👉 [미니 React 개발 Day2. JSX](https://kimseonhui.github.io/posts/mini-react-Day2)
+
+프로젝트 전체 코드는 포스팅 아래에 있습니다!  
+아래쪽의 전체 코드 `mini-react` 레포를 참고해주세요!
 
 <br />
 
 # 개발환경 설정
 
-리액트 프로젝트를 셋팅할 때, 필요한 단계들이 있는 것처럼 mini-react가 실행될 개발 환경을 먼저 구축해보자
+리액트 프로젝트를 셋팅할 때, 필요한 단계들이 있는 것처럼 mini-react가 실행될 개발 환경을 먼저 구축해보자  
 vite + javascript로 구현하기로 선택했다. 여러 빌드 툴이 있지만, 회사에서 vite를 쓰고 있어서 이 기회에 vite에 대해 더 공부해보고 싶어서 선택했고
 javascript로 처음에 구현 후 다시 타입스크립트로 변환하는 과정을 거치면서 타입스크립트에 대해서도 더 알아보려고 한다.
 
@@ -139,7 +142,7 @@ Does the file exist?
    |                          ^
 ```
 
-이 에러는 jsxDEV 함수가 있는 `"react/jsx-dev-runtime"`를 찾지 못해서 발생한다.  
+이 에러는 jsxDEV 함수가 있는 `"react/jsx-dev-runtime"`를 찾지 못해서 발생한다.
 에러를 해결하는 방법에 대해서는 조금 있다 살펴보고, 먼저 esbuild에 설정한 옵션들에 대해 알아보자
 
 - `jsx : automatic`
@@ -147,22 +150,22 @@ Does the file exist?
   - 리액트 17부터 적용되는 값으로, esbuild에게 jsx를 `automatic` 방법으로 작업하라고 알려주는 역할
   - `jsxImportSource`에 명시한 패키지를 기준으로 자동으로 아래 import문 생성
   - `import { jsxDEV } from "react/jsx-dev-runtime";`
-  - https://esbuild.github.io/api/#jsx
+  - [esbuild > jsx](https://esbuild.github.io/api/#jsx)
 
   <br />
 
-- `jsxImportSource`
+- `jsxImportSource: "react"`
 
   - jsx 옵션이 `automatic`으로 설정되어 있을 때 적용
-  - esbuild가 jsx 트랜스파일링에 사용하는 헬퍼 함수들을 가져올 라이브러리를 변경할 수 있음
-  - `import { jsxDEV } from "${jsxImportsource에 입력한 값}/jsx-dev-runtime";`
-  - https://esbuild.github.io/api/#jsx-import-source
+  - esbuild가 jsx 헬퍼 함수들을 가져올 라이브러리를 변경할 수 있음
+  - `import { jsxDEV } from "${jsxImportsource 설정 값}/jsx-dev-runtime";`
+  - [esbuild >jsx import source](https://esbuild.github.io/api/#jsx-import-source)
 
   <br />
 
-다시 에러로 돌아가보자  
-우리 프로젝트에는 react가 없으니까 어쩌면 에러가 발생하는 건 너무 당연하다. 하지만 리액트를 설치하지 않고, 직접 jsxDEV 함수를 구현할 거기 때문에  
-함수가 정의되어 있는 패키지 위치를 직접 설정하는 방식으로 해결할 것이다
+다시 잠시 넘겨놨던 에러로 돌아가보자.  
+우리 프로젝트에는 react가 없으니까 어쩌면 에러가 발생하는 건 너무 당연하다. 하지만 리액트를 설치하지 않고,  
+직접 jsxDEV 함수를 구현할 거기 때문에 함수가 정의되어 있는 패키지 위치를 직접 설정하는 방식으로 해결할 것이다
 
 ```js
 import { defineConfig } from "vite";
@@ -196,14 +199,13 @@ import { Fragment, jsx, jsxs } from "your-pkg/jsx-runtime"
 import { Fragment, jsxDEV } from "your-pkg/jsx-dev-runtime"
 ```
 
-- `jsxImportSource`에 설정한 값이 `your-pkg`에 들어가게 된다.
 - `jsxDEV`는 jsx DEV 모드일 때 사용되고 그 외 환경에서는 `jsx`와 `jsxs`가 트랜스파일링에 사용된다
-- `createElement`는 jsx에 전개 연산자로 사용하는 props와 key 가 함께 있는 경우에 개발 모드와 관계없이 사용됨
+- `createElement`는 jsx에 전개 연산자로 사용하는 props와 key 가 함께 있는 경우에 개발 모드와 관계없이 사용됨  
   `return <div {...props} key={key} />`
 
 <br />
 
-위에 명시된 패키지 중에 트랜스파일링에 사용되는 `createElement`, `jsx` , `jsxs`만 다루고자 한다.  
+위에 명시된 패키지 중에 자바스크립트 객체 변환에 사용되는 `createElement`, `jsx` , `jsxs`만 다루고자 한다.  
 이 함수들은 기본적으로 로직이 비슷하기 때문에 동일한 구현 로직을 바탕으로 작성했다
 
 ```js
@@ -220,7 +222,7 @@ export const jsxDEV = (type, props, key) => {
 };
 ```
 
-이전 포스팅에서 작성한대로 jsx를 트랜스파일링 했을 때 만들어지는 것은 자바스크립트 객체이기 때문에,
+이전 포스팅에서 작성한대로 jsx를 트랜스파일링 했을 때 만들어지는 것은 자바스크립트 객체이기 때문에,  
 자바스크립트 객체를 리턴하도록 하는 함수를 작성했다.
 
 ```js
@@ -252,15 +254,60 @@ export const jsxDEV = (type, props, key) => {
 };
 ```
 
-[`createElement`](코드레포 링크)도 동일한 로직으로 함수 시그니처에 맞게 jsxDEV를 수정해 작성했다
+[`createElement`](https://github.com/KimSeonHui/mini-react/blob/develop/src/lib/react/index.js)도 동일한 로직으로 함수 시그니처에 맞게 jsxDEV를 수정해 작성했다.
+
+<br />
+
+# 결과 확인
+
+제일 처음 jsx를 실행했던 예제로 돌아가보자.
+
+```js
+const MyName = () => {
+  return <span>I'm sunny</span>;
+};
+
+console.log(
+  <div>
+    1<h1>hello</h1>
+    <p>
+      paragrahp<span>span tag</span>
+      <MyName />
+    </p>
+  </div>
+);
+```
+
+두둥! 이제 코드를 실행해보면 자바스크립트 객체를 얻을 수 있다!
+
+> 전체 코드는 여기에!  
+> 👉 [mini-react](https://github.com/KimSeonHui/mini-react/tree/develop)
+
+<br />
+
+# 🍕 회고
+
+다시 돌아와 공부를 하고 글을 정리하는 과정에서 꾸준함에 대해서 생각을 해보게 되었다.
+포스팅의 시작 부분 '동기부여하고 왔습니다'에서 나눴던 것처럼 공부와 포스팅을 어렵게 했던 나의 핑계들은 여전히 그대로다. 나의 상황은 변하지 않았다.
+하지만, 막상 다시 시작해보니 내가 바라는 속도와 기준만큼 공부하고 포스팅을 하지는 못했지만, 꾸준히 3-4일 하니 하나의 포스팅을 완성할 수 있었다.
+
+<img src="/content/post/mini-react-day3-1.jpeg" alt="Image" />
+
+이 이미지처럼 내가 생각했던 꾸준함은 물잔에 가득(내가 생각한 기준에 도달), 매일 채우는 게 꾸준함이라고 생각했다. 그러다보니, 할 수 있는 날 < 할 수 없는 날이 되면서
+점점 도달하지 못할 곳을 보지 않게 되었던 것 같다.
+때로는 조금 적게 물을 따르더라도 매일 따를 수 있는 앞으로가 되었으면 좋겠다!
+
+이번 챕터를 학습하면서 빌드도구에 대해 관심을 가지게 되었다. 사실, vite를 사용하면서도 vite가 어떻게 동작하는지에 대해서는
+깊게 고민하거나 생각해보지 않았다. 이번 학습을 통해서 시야가 확장 된 것 같아서 좋았고, 아직은 어렵고 생소한 것이 더 많지만 하나씩 더 빌드도구에 대해 더 알아가보고
+싶다는 생각이 든다!
+
+<br />
 
 # 참고
 
 - [리액트 17미만 참고](https://esbuild.github.io/content-types/#using-jsx-without-react)
-
-- [React github_jsxProd](https://github.com/facebook/react/blob/main/packages/react/src/jsx/ReactJSXElement.js#L306)
-- [JSX로 마크업 작성하기](https://ko.react.dev/learn/writing-markup-with-jsx)
-- [createElement](https://ko.react.dev/reference/react/createElement#createelement)
-- [JSX 소개](https://ko.legacy.reactjs.org/docs/introducing-jsx.html)
-- [React createElement로 리팩토링 하기 (권장 X)](https://velog.io/@hbsps/React-createElement%EB%A1%9C-%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81-%ED%95%98%EA%B8%B0-%EA%B6%8C%EC%9E%A5-X)
-- [React - createElement 알아보기](https://velog.io/@sa02045/React-createElement-%EC%95%8C%EC%95%84%EB%B3%B4%EA%B8%B0#createelement%EA%B0%80-legacy-api%EA%B0%80-%EB%90%9C-%EC%9D%B4%EC%9C%A0---%EB%AC%B8%EC%A0%9C%EC%A0%90)
+- [Vite > esbuild](https://ko.vite.dev/config/shared-options.html#esbuild)
+- [Vite > resolve.alias](https://ko.vite.dev/config/shared-options.html#resolve-alias)
+- [esbuild > jsx](https://esbuild.github.io/api/#jsx)
+- [esbuild >jsx import source](https://esbuild.github.io/api/#jsx-import-source)
+- [프로젝트 전체 코드 > mini-react](https://github.com/KimSeonHui/mini-react/tree/develop)
