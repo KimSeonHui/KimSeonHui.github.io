@@ -15,7 +15,7 @@
     "@types/mdx": "^2.0.13",
     "gray-matter": "^4.0.3",
     "highlight.js": "^11.11.1",
-    "next": "15.3.2",
+    "next": "15.3.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "remark": "^15.0.1",
